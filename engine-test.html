@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockfish Engine Test</title>
+  <style>
+    body {
+      background: #151922;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+    button {
+      background: #d6ae55;
+      border: 0;
+      padding: 14px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #output {
+      margin: 25px auto;
+      padding: 20px;
+      background: #222936;
+      border-radius: 10px;
+      max-width: 500px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1>Stockfish 19 Engine Test</h1>
+  <p>Can the engine calculate a chess move?</p>
+
+  <button id="testButton">Start Engine Test</button>
+
+  <div id="output">Waiting to start...</div>
+
+  <script type="module">
+    import { createEngine } from "./src/engine.js";
+
+    const button = document.getElementById("testButton");
+    const output = document.getElementById("output");
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      output.textContent = "Loading Stockfish...";
+
+      let engine;
+
+      try {
+        engine = createEngine();
+
+        await engine.ready;
+
+        output.textContent = "Engine ready! Calculating...";
+
+        const move = await engine.getBestMove(
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          10
+        );
+
+        output.textContent =
+          "SUCCESS! Stockfish found a move: " + move;
+
+      } catch (error) {
+        output.textContent =
+          "ENGINE ERROR: " + error.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
