@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Chess AI Championship</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #151922;
+      color: #f1f3f5;
+      font-family: Arial, sans-serif;
+    }
+    main { max-width: 950px; margin: auto; }
+    h1 { color: #e8c875; }
+    .panel {
+      background: #222936;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: #303b4b;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: #e8c875;
+      margin-bottom: 5px;
+    }
+    ol { columns: 2; line-height: 1.9; }
+    @media (max-width: 550px) {
+      ol { columns: 1; }
+      body { padding: 14px; }
+    }
+    .status { color: #f0c96a; font-weight: bold; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>♟ Historical Chess AI Championship</h1>
+  <p>32 legendary players. One champion.</p>
+
+  <section class="panel">
+    <h2>Tournament settings</h2>
+    <div class="stats">
+      <div class="stat">
+        <strong>32</strong>
+        Contestants
+      </div>
+      <div class="stat">
+        <strong>8 × 4</strong>
+        Group stage
+      </div>
+      <div class="stat">
+        <strong>60 + 30</strong>
+        Minutes + increment
+      </div>
+      <div class="stat">
+        <strong>16</strong>
+        Knockout qualifiers
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>The contestants</h2>
+    <ol id="players"></ol>
+  </section>
+
+  <section class="panel">
+    <h2>Tournament progress</h2>
+    <p class="status" id="status">Not started — setup in progress.</p>
+    <p>Games completed: <strong>0</strong></p>
+    <p>Champion: <strong>To be determined</strong></p>
+  </section>
+
+  <section class="panel">
+    <h2>Format</h2>
+    <p>Stage 1: Eight groups of four, double round-robin.</p>
+    <p>Stage 2: Top two from each group qualify.</p>
+    <p>Stage 3: Sixteen-player knockout.</p>
+    <p>Every game uses the same engine foundation, with player-specific style modelling.</p>
+  </section>
+</main>
+
+<script>
+const players = [
+  "Magnus Carlsen",
+  "Garry Kasparov",
+  "Bobby Fischer",
+  "Anatoly Karpov",
+  "José Raúl Capablanca",
+  "Emanuel Lasker",
+  "Alexander Alekhine",
+  "Mikhail Botvinnik",
+  "Vladimir Kramnik",
+  "Viswanathan Anand",
+  "Mikhail Tal",
+  "Vasily Smyslov",
+  "Tigran Petrosian",
+  "Boris Spassky",
+  "Paul Morphy",
+  "Judit Polgár",
+  "Fabiano Caruana",
+  "Hikaru Nakamura",
+  "Levon Aronian",
+  "Wilhelm Steinitz",
+  "Akiba Rubinstein",
+  "David Bronstein",
+  "Viktor Korchnoi",
+  "Samuel Reshevsky",
+  "Siegbert Tarrasch",
+  "Max Euwe",
+  "Ding Liren",
+  "Ian Nepomniachtchi",
+  "Alireza Firouzja",
+  "Wesley So",
+  "Praggnanandhaa",
+  "Shakhriyar Mamedyarov"
+];
+
+const list = document.getElementById("players");
+players.forEach(player => {
+  const item = document.createElement("li");
+  item.textContent = player;
+  list.appendChild(item);
+});
+</script>
+</body>
+</html>
